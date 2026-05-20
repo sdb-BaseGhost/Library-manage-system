@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>图书管理</title>
+    <link rel="stylesheet" href="/static/layui/css/layui.css">
+</head>
+<body style="padding: 15px;">
+
+<!-- 搜索栏 -->
+<div class="layui-form" style="margin-bottom: 15px;">
+    <div class="layui-inline">
+        <input type="text" id="keyword" placeholder="书名/作者/ISBN" autocomplete="off" class="layui-input">
+    </div>
+    <div class="layui-inline">
+        <button class="layui-btn" id="searchBtn">搜索</button>
+        <button class="layui-btn layui-btn-normal" id="addBtn">新增图书</button>
+    </div>
+</div>
+
+<!-- 数据表格 -->
+<table id="bookTable" lay-filter="bookTable"></table>
+
+<!-- 操作列模板 -->
+<script type="text/html" id="barTpl">
+    <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+    <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+
+<script src="/static/layui/layui.js"></script>
+<script>
+layui.use(['table', 'layer'], function(){
+    var table = layui.table;
+    var layer = layui.layer;
+    var $ = layui.jquery;
+
+    // 渲染表格
+    table.render({
+        elem: '#bookTable',
+        url: '/book/data',
+        page: true,
+        cols: [[
+            {field: 'id', title: 'ID', width: 60, sort: true},
+            {field: 'name', title: '书名', minWidth: 150},
+            {field: 'author', title: '作者', width: 120},
+            {field: 'isbn', title: 'ISBN', width: 150},
+            {field: 'price', title: '价格', width: 80},
+            {field: 'total', title: '总数量', width: 80},
+            {field: 'stock', title: '库存', width: 80},
+            {title: '操作', width: 120, toolbar: '#barTpl', fixed: 'right'}
+        ]],
+        limit: 10
+    });
+
+    // 搜索
+    $('#searchBtn').on('click', function(){
+        table.reload('bookTable', {
+            where: { keyword: $('#keyword').val() },
+            page: { curr: 1 }
+        });
+    });
+
+    // 新增
+    $('#addBtn').on('click', function(){
+        layer.open({
+            type: 2,
+            title: '新增图书',
+            content: '/book/add',
+            area: ['500px', '450px'],
+            end: function(){ table.reload('bookTable'); }
+        });
+    });
+
+    // 行操作
+    table.on('tool(bookTable)', function(obj){
+        var data = obj.data;
+        if(obj.event === 'edit'){
+            layer.open({
+                type: 2,
+                title: '编辑图书',
+                content: '/book/edit?id=' + data.id,
+                area: ['500px', '450px'],
+                end: function(){ table.reload('bookTable'); }
+            });
+        } else if(obj.event === 'del'){
+            layer.confirm('确定删除该图书？', function(index){
+                $.post('/book/delete', {id: data.id}, function(res){
+                    if(res.success){
+                        layer.close(index);
+                        table.reload('bookTable');
+                    } else {
+                        layer.msg(res.msg);
+                    }
+                });
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>
