@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>借阅管理</title>
+    <link rel="stylesheet" href="/static/layui/css/layui.css">
+</head>
+<body style="padding: 15px;">
+
+<div class="layui-form" style="margin-bottom: 15px;">
+    <div class="layui-inline">
+        <input type="text" id="keyword" placeholder="书名/读者名" autocomplete="off" class="layui-input">
+    </div>
+    <div class="layui-inline">
+        <button class="layui-btn" id="searchBtn">搜索</button>
+        <button class="layui-btn layui-btn-normal" id="addBtn">借书</button>
+    </div>
+</div>
+
+<table id="borrowTable" lay-filter="borrowTable"></table>
+
+<!-- 操作列模板 -->
+<script type="text/html" id="barTpl">
+    {{# if(d.status === 1){ }}
+    <a class="layui-btn layui-btn-xs layui-btn-warm" lay-event="return">归还</a>
+    {{# } else { }}
+    <span class="layui-badge layui-bg-green">已还</span>
+    {{# } }}
+</script>
+
+<!-- 状态列模板 -->
+<script type="text/html" id="statusTpl">
+    {{# if(d.status === 1){ }}
+    <span class="layui-badge layui-bg-orange">借出</span>
+    {{# } else { }}
+    <span class="layui-badge layui-bg-green">已还</span>
+    {{# } }}
+</script>
+
+<script src="/static/layui/layui.js"></script>
+<script>
+layui.use(['table', 'layer'], function(){
+    var table = layui.table;
+    var layer = layui.layer;
+    var $ = layui.jquery;
+
+    table.render({
+        elem: '#borrowTable',
+        url: '/borrow/data',
+        page: true,
+        cols: [[
+            {field: 'id', title: 'ID', width: 60, sort: true},
+            {field: 'book_name', title: '图书名称', minWidth: 150},
+            {field: 'reader_name', title: '读者姓名', width: 120},
+            {field: 'borrow_time', title: '借出时间', width: 170},
+            {field: 'return_time', title: '归还时间', width: 170},
+            {field: 'status', title: '状态', width: 80, templet: '#statusTpl'},
+            {title: '操作', width: 100, toolbar: '#barTpl', fixed: 'right'}
+        ]],
+        limit: 10
+    });
+
+    $('#searchBtn').on('click', function(){
+        table.reload('borrowTable', {
+            where: { keyword: $('#keyword').val() },
+            page: { curr: 1 }
+        });
+    });
+
+    $('#addBtn').on('click', function(){
+        layer.open({
+            type: 2,
+            title: '借书',
+            content: '/borrow/add',
+            area: ['500px', '400px'],
+            end: function(){ table.reload('borrowTable'); }
+        });
+    });
+
+    table.on('tool(borrowTable)', function(obj){
+        var data = obj.data;
+        if(obj.event === 'return'){
+            layer.confirm('确认归还此书？', function(index){
+                $.post('/borrow/doReturn', {id: data.id}, function(res){
+                    if(res.success){
+                        layer.close(index);
+                        table.reload('borrowTable');
+                    } else {
+                        layer.msg(res.msg);
+                    }
+                });
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>
