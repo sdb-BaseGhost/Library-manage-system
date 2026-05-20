@@ -40,6 +40,6 @@ public class BookValidator extends Validator {
     @Override
     protected void handleError(Controller c) {
         c.keepPara("book");
-        c.render("book/form.html");
+        c.render("/book/form.html");
     }
 }

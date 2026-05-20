@@ -21,20 +21,20 @@
 
 <!-- 操作列模板 -->
 <script type="text/html" id="barTpl">
-    {{# if(d.status === 1){ }}
+#[[    {{# if(d.status === 1){ }}
     <a class="layui-btn layui-btn-xs layui-btn-warm" lay-event="return">归还</a>
     {{# } else { }}
     <span class="layui-badge layui-bg-green">已还</span>
-    {{# } }}
+    {{# } }}]]#
 </script>
 
 <!-- 状态列模板 -->
 <script type="text/html" id="statusTpl">
-    {{# if(d.status === 1){ }}
+#[[    {{# if(d.status === 1){ }}
     <span class="layui-badge layui-bg-orange">借出</span>
     {{# } else { }}
     <span class="layui-badge layui-bg-green">已还</span>
-    {{# } }}
+    {{# } }}]]#
 </script>
 
 <script src="/static/layui/layui.js"></script>

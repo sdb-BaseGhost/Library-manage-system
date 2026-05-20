@@ -15,7 +15,9 @@ public class LoginInterceptor implements Interceptor {
 
         // 未登录可访问的路径
         if (actionKey.equals("/user/login") ||
-            actionKey.equals("/user/doLogin")) {
+            actionKey.equals("/user/doLogin") ||
+            actionKey.equals("/user/register") ||
+            actionKey.equals("/user/doRegister")) {
             inv.invoke();
             return;
         }

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>图书管理系统 - 注册</title>
+    <link rel="stylesheet" href="/static/layui/css/layui.css">
+    <style>
+        body { background: #f2f2f2; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .register-box { width: 400px; padding: 30px; background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .register-box h2 { text-align: center; margin-bottom: 20px; }
+        .errMsg { color: #ff5722; text-align: center; margin-bottom: 10px; }
+        .login-link { text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="register-box">
+    <h2>用户注册</h2>
+    #if(errMsg)
+    <p class="errMsg">#(errMsg)</p>
+    #end
+    <form class="layui-form" action="/user/doRegister" method="post">
+        <div class="layui-form-item">
+            <label class="layui-form-label">用户名</label>
+            <div class="layui-input-block">
+                <input type="text" name="username" required lay-verify="required" placeholder="3-50位" autocomplete="off" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">密码</label>
+            <div class="layui-input-block">
+                <input type="password" name="password" required lay-verify="required" placeholder="6位以上" autocomplete="off" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <div class="layui-input-block">
+                <button class="layui-btn layui-btn-fluid" lay-submit lay-filter="register">注 册</button>
+            </div>
+        </div>
+    </form>
+    <div class="login-link">
+        <a href="/user/login">已有账号？去登录</a>
+    </div>
+</div>
+<script src="/static/layui/layui.js"></script>
+<script>
+    layui.use('form', function(){});
+</script>
+</body>
+</html>

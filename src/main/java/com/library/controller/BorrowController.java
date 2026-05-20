@@ -20,7 +20,7 @@ public class BorrowController extends Controller {
 
     /** 借阅列表页 */
     public void list() {
-        render("borrow/list.html");
+        render("/borrow/list.html");
     }
 
     /** 分页数据接口（JSON） */
@@ -45,7 +45,7 @@ public class BorrowController extends Controller {
         List<Reader> readers = Reader.dao.findAll();
         setAttr("books", books);
         setAttr("readers", readers);
-        render("borrow/form.html");
+        render("/borrow/form.html");
     }
 
     /** 执行借书 */

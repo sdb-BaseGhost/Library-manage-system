@@ -19,7 +19,7 @@ public class BookController extends Controller {
 
     /** 图书列表页 */
     public void list() {
-        render("book/list.html");
+        render("/book/list.html");
     }
 
     /** 分页数据接口（JSON，供 layui.table 使用） */
@@ -39,7 +39,7 @@ public class BookController extends Controller {
 
     /** 新增表单 */
     public void add() {
-        render("book/form.html");
+        render("/book/form.html");
     }
 
     /** 编辑表单 */
@@ -47,7 +47,7 @@ public class BookController extends Controller {
         int id = getParaToInt("id");
         Book book = BookService.me.findById(id);
         setAttr("book", book);
-        render("book/form.html");
+        render("/book/form.html");
     }
 
     /** 保存（新增/编辑） */

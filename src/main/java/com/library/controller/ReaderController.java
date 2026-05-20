@@ -19,7 +19,7 @@ public class ReaderController extends Controller {
 
     /** 读者列表页 */
     public void list() {
-        render("reader/list.html");
+        render("/reader/list.html");
     }
 
     /** 分页数据接口（JSON） */
@@ -39,7 +39,7 @@ public class ReaderController extends Controller {
 
     /** 新增表单 */
     public void add() {
-        render("reader/form.html");
+        render("/reader/form.html");
     }
 
     /** 编辑表单 */
@@ -47,7 +47,7 @@ public class ReaderController extends Controller {
         int id = getParaToInt("id");
         Reader reader = ReaderService.me.findById(id);
         setAttr("reader", reader);
-        render("reader/form.html");
+        render("/reader/form.html");
     }
 
     /** 保存（新增/编辑） */

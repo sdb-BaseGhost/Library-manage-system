@@ -30,6 +30,6 @@ public class ReaderValidator extends Validator {
     @Override
     protected void handleError(Controller c) {
         c.keepPara("reader");
-        c.render("reader/form.html");
+        c.render("/reader/form.html");
     }
 }
