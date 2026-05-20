@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>读者管理</title>
+    <link rel="stylesheet" href="/static/layui/css/layui.css">
+</head>
+<body style="padding: 15px;">
+
+<div class="layui-form" style="margin-bottom: 15px;">
+    <div class="layui-inline">
+        <input type="text" id="keyword" placeholder="搜索姓名" autocomplete="off" class="layui-input">
+    </div>
+    <div class="layui-inline">
+        <button class="layui-btn" id="searchBtn">搜索</button>
+        <button class="layui-btn layui-btn-normal" id="addBtn">新增读者</button>
+    </div>
+</div>
+
+<table id="readerTable" lay-filter="readerTable"></table>
+
+<script type="text/html" id="barTpl">
+    <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+    <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+
+<script src="/static/layui/layui.js"></script>
+<script>
+layui.use(['table', 'layer'], function(){
+    var table = layui.table;
+    var layer = layui.layer;
+    var $ = layui.jquery;
+
+    table.render({
+        elem: '#readerTable',
+        url: '/reader/data',
+        page: true,
+        cols: [[
+            {field: 'id', title: 'ID', width: 60, sort: true},
+            {field: 'name', title: '姓名', width: 120},
+            {field: 'phone', title: '手机号', width: 150},
+            {field: 'email', title: '邮箱', minWidth: 200},
+            {title: '操作', width: 120, toolbar: '#barTpl', fixed: 'right'}
+        ]],
+        limit: 10
+    });
+
+    $('#searchBtn').on('click', function(){
+        table.reload('readerTable', {
+            where: { keyword: $('#keyword').val() },
+            page: { curr: 1 }
+        });
+    });
+
+    $('#addBtn').on('click', function(){
+        layer.open({
+            type: 2,
+            title: '新增读者',
+            content: '/reader/add',
+            area: ['500px', '400px'],
+            end: function(){ table.reload('readerTable'); }
+        });
+    });
+
+    table.on('tool(readerTable)', function(obj){
+        var data = obj.data;
+        if(obj.event === 'edit'){
+            layer.open({
+                type: 2,
+                title: '编辑读者',
+                content: '/reader/edit?id=' + data.id,
+                area: ['500px', '400px'],
+                end: function(){ table.reload('readerTable'); }
+            });
+        } else if(obj.event === 'del'){
+            layer.confirm('确定删除该读者？', function(index){
+                $.post('/reader/delete', {id: data.id}, function(res){
+                    if(res.success){
+                        layer.close(index);
+                        table.reload('readerTable');
+                    } else {
+                        layer.msg(res.msg);
+                    }
+                });
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>
